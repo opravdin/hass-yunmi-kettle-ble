@@ -8,14 +8,30 @@
           "mac": "MAC address",
           "token": "BLE token (24 hex chars)",
           "name": "Name",
-          "target_temp": "Default keep-warm temperature (°C)",
-          "poll_interval": "Poll interval (seconds)"
+          "poll_interval": "Push watchdog interval (seconds)"
+        },
+        "data_description": {
+          "mac": "The kettle's Bluetooth MAC address.",
+          "token": "The 24-character BLE beaconkey; a 32-character MiIO token will not work.",
+          "name": "The device name shown in Home Assistant.",
+          "poll_interval": "Fallback full snapshot interval. Push notifications remain immediate."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update the kettle BLE key",
+        "description": "The kettle rejected its saved BLE beaconkey. Enter the current 24-character beaconkey while the kettle is powered on.",
+        "data": {
+          "token": "BLE token / beaconkey (24 hex chars)"
+        },
+        "data_description": {
+          "token": "The replacement 24-character BLE beaconkey is hidden while typing."
         }
       }
     },
     "error": {
       "invalid_mac": "MAC must look like AA:BB:CC:DD:EE:FF.",
       "invalid_token": "Token must be 24 hexadecimal characters.",
+      "miot_token_not_supported": "This looks like a 32-character MiIO token. This kettle needs its 24-character BLE beaconkey instead.",
       "cannot_connect": "Couldn't reach the kettle. Check it's powered, in range of a Bluetooth adapter/proxy, and that its Bluetooth isn't held by the phone.",
       "invalid_auth": "Login failed — the token is wrong for this kettle."
     },
@@ -29,8 +45,7 @@
       "init": {
         "title": "Yunmi Kettle settings",
         "data": {
-          "poll_interval": "Poll interval (seconds)",
-          "target_temp": "Default keep-warm temperature (°C)"
+          "poll_interval": "Push watchdog interval (seconds)"
         }
       }
     }
@@ -60,6 +75,14 @@
     },
     "switch": {
       "keepwarm": { "name": "Keep warm after boil" }
+    }
+  },
+  "exceptions": {
+    "communication_failed": {
+      "message": "Communication with the kettle failed: {details}"
+    },
+    "authentication_failed": {
+      "message": "The kettle rejected its BLE beaconkey. Reauthentication has been started."
     }
   }
 }

@@ -8,14 +8,30 @@
           "mac": "MAC-адрес",
           "token": "BLE-токен (24 hex-символа)",
           "name": "Название",
-          "target_temp": "Температура подогрева по умолчанию (°C)",
-          "poll_interval": "Интервал опроса (сек)"
+          "poll_interval": "Интервал сторожевого опроса push-данных (сек)"
+        },
+        "data_description": {
+          "mac": "Bluetooth MAC-адрес чайника.",
+          "token": "24-символьный BLE beaconkey; 32-символьный токен MiIO не подходит.",
+          "name": "Название устройства в Home Assistant.",
+          "poll_interval": "Резервный интервал полного снимка. Push-обновления остаются мгновенными."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Обновить BLE-ключ чайника",
+        "description": "Чайник отклонил сохранённый BLE beaconkey. Введите текущий 24-значный beaconkey при включённом чайнике.",
+        "data": {
+          "token": "BLE-токен / beaconkey (24 шестнадцатеричных символа)"
+        },
+        "data_description": {
+          "token": "Новый 24-символьный BLE beaconkey скрывается при вводе."
         }
       }
     },
     "error": {
       "invalid_mac": "MAC в формате AA:BB:CC:DD:EE:FF.",
       "invalid_token": "Токен — 24 шестнадцатеричных символа.",
+      "miot_token_not_supported": "Это похоже на 32-символьный токен MiIO. Для этого чайника нужен 24-символьный BLE beaconkey.",
       "cannot_connect": "Не удалось подключиться к чайнику. Проверьте, что он включён, в зоне действия Bluetooth-адаптера/прокси и его Bluetooth не занят телефоном.",
       "invalid_auth": "Логин не прошёл — токен не подходит к этому чайнику."
     },
@@ -29,8 +45,7 @@
       "init": {
         "title": "Настройки чайника",
         "data": {
-          "poll_interval": "Интервал опроса (сек)",
-          "target_temp": "Температура подогрева по умолчанию (°C)"
+          "poll_interval": "Интервал сторожевого опроса push-данных (сек)"
         }
       }
     }
@@ -60,6 +75,14 @@
     },
     "switch": {
       "keepwarm": { "name": "Подогрев после кипячения" }
+    }
+  },
+  "exceptions": {
+    "communication_failed": {
+      "message": "Ошибка связи с чайником: {details}"
+    },
+    "authentication_failed": {
+      "message": "Чайник отклонил BLE beaconkey. Запущена повторная аутентификация."
     }
   }
 }
